@@ -1,0 +1,39 @@
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    command: ["--character-set-server=utf8mb4","--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - ./postgres/data:/var/lib/mysql   
+    networks:
+      - Kimai-interne
+    
+
+  kimai:
+    image: kimai/kimai2:apache
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8001:8001"
+    environment:
+      APP_SECRET: ${APP_SECRET}
+      DATABASE_URL: mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@db:3306/${MYSQL_DATABASE}
+      TRUSTED_PROXIES: "localhost,127.0.0.1"
+      TRUSTED_HOSTS: "localhost,127.0.0.1"
+      ADMINMAIL: ${ADMINMAIL}
+      ADMINPASS: ${ADMINPASS}
+      MAILER_URL: "null://localhost"
+    volumes:
+      - ./kimai_var/data:/opt/kimai/var/data
+      - ./kimai_var/plugins:/opt/kimai/var/plugins
+    networks:
+      - Kimai-interne
+
+networks:
+  Kimai-interne:

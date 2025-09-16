@@ -1,0 +1,26 @@
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+*.log.*
+
+# Composer / PHP (Kimai/Symfony)
+vendor/
+var/
+composer.phar
+
+# Env files (رازها)
+.env
+.env.local
+.env.*.local
+.env.php
+.env.local.php
+
+# Docker
+docker-compose.override.yml
+acme.json
+**/secrets/*
